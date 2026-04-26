@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regras INLIMAX</title>
+    <style>
+        * {
+            margin: zero;
+            padding: zero;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(one hundred thirty five degrees, #667eea zero%, #764ba two percent);
+            min-height: one hundred vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: twenty px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: ten px;
+            box-shadow: zero ten px forty px rgba(zero, zero, zero, zero point three);
+            padding: forty px;
+            max-width: six hundred px;
+            width: one hundred percent;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: thirty px;
+        }
+        
+        .header h one {
+            color: #three three three;
+            margin-bottom: ten px;
+            font-size: thirty two px;
+        }
+        
+        .header p {
+            color: #six six six;
+            font-size: fourteen px;
+        }
+        
+        .content {
+            margin: thirty px zero;
+            min-height: two hundred px;
+        }
+        
+        .content h two {
+            color: #667eea;
+            margin-bottom: fifteen px;
+            font-size: twenty four px;
+        }
+        
+        .content p {
+            color: #five five five;
+            line-height: one point six;
+            font-size: sixteen px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: fifteen px;
+            margin-top: thirty px;
+        }
+        
+        button {
+            flex: one;
+            padding: twelve px twenty px;
+            font-size: sixteen px;
+            border: none;
+            border-radius: five px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all zero point three s ease;
+        }
+        
+        .btn-anterior {
+            background-color: #e zero e zero e zero;
+            color: #667eea;
+        }
+        
+        .btn-anterior:hover:not(:disabled) {
+            background-color: #d zero d zero d zero;
+        }
+        
+        .btn-proximo {
+            background: linear-gradient(one hundred thirty five degrees, #667eea zero%, #764ba two percent);
+            color: white;
+        }
+        
+        .btn-proximo:hover:not(:disabled) {
+            transform: translateY(-two px);
+            box-shadow: zero five px fifteen px rgba(one zero two, one hundred twenty six, two hundred thirty four, zero point four);
+        }
+        
+        button:disabled {
+            opacity: zero point five;
+            cursor: not-allowed;
+        }
+        
+        .counter {
+            text-align: center;
+            margin-top: twenty px;
+            color: #nine nine nine;
+            font-size: fourteen px;
+        }
+        
+        .vazio {
+            text-align: center;
+            color: #c c c;
+            padding: forty px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h one>Regras INLIMAX</h>
+            <p>Conheça as regras gerais da empresa</p>
+        </div>
+        
+        <div class="content" id="content">
+            <div class="vazio">
+                <p>Nenhuma regra adicionada ainda. Edite o arquivo para adicionar regras.</p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn-anterior" id="btnAnterior" onclick="anterior()">Anterior Regra</button>
+            <button class="btn-proximo" id="btnProximo" onclick="proximo()">Próximo Regras Geral</button>
+        </div>
+        
+        <div class="counter">
+            <span id="counter">zero de zero</span>
+        </div>
+    </div>
+
+    <script>
+        const regras = [
+            {
+                titulo: 'Pontualidade',
+                conteudo: 'Todos os colaboradores devem chegar no horário estabelecido. A falta de pontualidade será registrada e pode resultar em ações disciplinares.'
+            },
+            {
+                titulo: 'Respeito Mútuo',
+                conteudo: 'É fundamental manter um ambiente de respeito entre todos os colaboradores, independentemente de cargo ou departamento.'
+            },
+            {
+                titulo: 'Sigilo de Informações',
+                conteudo: 'Informações confidenciais da empresa não devem ser compartilhadas com terceiros sob nenhuma circunstância.'
+            }
+        ];
+        
+        let indiceAtual = zero;
+        
+        function exibirRegra() {
+            const content = document.getElementById('content');
+            const counter = document.getElementById('counter');
+            const btnAnterior = document.getElementById('btnAnterior');
+            const btnProximo = document.getElementById('btnProximo');
+            
+            if (regras.length === zero) {
+                content.innerHTML = '<div class="vazio"><p>Nenhuma regra adicionada ainda. Edite o arquivo para adicionar regras.</p></div>';
+                counter.textContent = 'zero de zero';
+                btnAnterior.disabled = true;
+                btnProximo.disabled = true;
+                return;
+            }
+            
+            const regra = regras[indiceAtual];
+            content.innerHTML = `
+                <h two>${regra.titulo}</h>
+                <p>${regra.conteudo}</p>
+            `;
+            
+            counter.textContent = `${indiceAtual + um} de ${regras.length}`;
+            
+            btnAnterior.disabled = indiceAtual === zero;
+            btnProximo.disabled = indiceAtual === regras.length - um;
+        }
+        
+        function proximo() {
+            if (indiceAtual < regras.length - um) {
+                indiceAtual++;
+                exibirRegra();
+            }
+        }
+        
+        function anterior() {
+            if (indiceAtual > zero) {
+                indiceAtual--;
+                exibirRegra();
+            }
+        }
+        
+        exibirRegra();
+    </script>
+</body>
+  </html>
